@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Портфолио — Восиев Мухаммад</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #05060c;
+      --card: #11152adb;
+      --accent: #ff8c42;
+      --accent-2: #5663ff;
+      --text: #f7f8ff;
+      --muted: #9ea3ba;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(255, 140, 66, 0.2), transparent 45%),
+                  radial-gradient(circle at 80% 0%, rgba(86, 99, 255, 0.22), transparent 40%),
+                  linear-gradient(140deg, #05060c, #0f1223 45%, #1f2644 80%);
+      animation: bgShift 16s ease-in-out infinite alternate;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 40px 16px 80px;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 10% -5%, rgba(255, 94, 126, 0.28), transparent 55%),
+                  radial-gradient(circle at 90% 0%, rgba(86, 99, 255, 0.22), transparent 50%);
+      filter: blur(100px);
+      opacity: 0.7;
+      z-index: -1;
+    }
+    .wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      animation: fadeSlide 0.9s ease forwards;
+      opacity: 0;
+    }
+    .hero {
+      background: var(--card);
+      border-radius: 32px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(28, 29, 33, 0.15);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      animation: riseUp 0.8s ease forwards 0.15s;
+      opacity: 0;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% -10%, rgba(255, 140, 66, 0.25), transparent 55%),
+                  radial-gradient(circle at 80% 0%, rgba(86, 99, 255, 0.25), transparent 45%);
+      opacity: 0.4;
+      z-index: 0;
+    }
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+    .hero img {
+      width: 100%;
+      border-radius: 24px;
+      object-fit: cover;
+      max-height: 320px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+      transition: transform 0.4s ease, filter 0.4s ease;
+      transform-style: preserve-3d;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 140, 66, 0.12);
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      margin-bottom: 12px;
+    }
+    .subtitle {
+      font-size: 20px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .cta {
+      display: inline-flex;
+      gap: 12px;
+    }
+    .cta a {
+      text-decoration: none;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 12px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cta a:hover {
+      transform: translateY(-2px);
+    }
+    .cta-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 12px 25px rgba(255, 140, 66, 0.35);
+    }
+    .cta-secondary {
+      border: 2px solid rgba(255, 140, 66, 0.35);
+      color: var(--text);
+    }
+    section {
+      margin-top: 48px;
+      position: relative;
+    }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(56px) scale(0.97);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    h2 {
+      font-size: 28px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border 0.35s ease;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 140, 66, 0.08), transparent 60%);
+      pointer-events: none;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.01);
+      box-shadow: 0 30px 55px rgba(16, 18, 34, 0.17);
+      border-color: rgba(255, 140, 66, 0.45);
+    }
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(86, 99, 255, 0.18);
+      color: #cdd2ff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .progress {
+      margin-top: 12px;
+    }
+    .progress span {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ff8c42, #ff5e7e, #5663ff);
+      width: 0;
+      transition: width 1s ease-out;
+    }
+    .fill.is-filled {
+      width: var(--fill, 0%);
+    }
+    .timeline {
+      border-left: 2px solid rgba(255, 140, 66, 0.3);
+      padding-left: 24px;
+      display: grid;
+      gap: 28px;
+    }
+    .timeline-item {
+      position: relative;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -34px;
+      top: 4px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(255, 140, 66, 0.45);
+    }
+    .timeline-item {
+      padding-left: 8px;
+    }
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      opacity: 0;
+      animation: fadeSlide 0.8s ease forwards 1s;
+    }
+    @media (max-width: 600px) {
+      .hero {
+        padding: 28px;
+      }
+      .cta {
+        flex-direction: column;
+        width: 100%;
+      }
+      .cta a {
+        text-align: center;
+        width: 100%;
+      }
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(32px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes bgShift {
+      0% { filter: hue-rotate(0deg) brightness(1); }
+      100% { filter: hue-rotate(18deg) brightness(1.1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header class="hero reveal-on-scroll" data-parallax>
+      <div>
+        <span class="badge">Графический дизайнер • Душанбе</span>
+        <h1>Восиев Мухаммад</h1>
+        <p class="subtitle">Рожден в 2011 году. Создаю визуальные истории для брендов, помогая им говорить ярко и современно.</p>
+        <div class="cta">
+          <a class="cta-primary" href="mailto:vosiyev.design@example.com">Написать мне</a>
+          <a class="cta-secondary" href="#projects">Посмотреть работы</a>
+        </div>
+      </div>
+      <img src="Chell-2ea956c7-79f7-4841-af35-967218cd2cb4.jpg" alt="Портрет Восиева Мухаммада">
+    </header>
+
+    <section class="reveal-on-scroll">
+      <h2>Ключевые компетенции</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Идентика и брендинг</h3>
+          <p>Создание логотипов, адаптивных фирменных систем и бренд-мануалов.</p>
+        </article>
+        <article class="card">
+          <h3>UX/UI и прототипирование</h3>
+          <p>Разработка интерфейсов, сценариев и интерактивных прототипов в Figma.</p>
+        </article>
+        <article class="card">
+          <h3>Коммерческие макеты</h3>
+          <p>Печатная продукция, визуализация промо-материалов, подготовка к печати.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal-on-scroll">
+      <h2>Инструменты и уровень владения</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="pill">Photoshop</div>
+          <div class="progress">
+            <span><strong>79%</strong><small>ретушь, композитинг</small></span>
+            <div class="bar"><div class="fill" data-progress="79"></div></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pill">CorelDRAW</div>
+          <div class="progress">
+            <span><strong>85%</strong><small>векторная графика</small></span>
+            <div class="bar"><div class="fill" data-progress="85"></div></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pill">Figma</div>
+          <div class="progress">
+            <span><strong>95%</strong><small>UX/UI дизайн</small></span>
+            <div class="bar"><div class="fill" data-progress="95"></div></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="pill">After Effects</div>
+          <div class="progress">
+            <span><strong>50%</strong><small>моушен-графика</small></span>
+            <div class="bar"><div class="fill" data-progress="50"></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal-on-scroll">
+      <h2>Отобранные проекты</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>City Pulse</h3>
+          <p>Серия постеров и digital-обложек для молодежного фестиваля городской культуры.</p>
+        </article>
+        <article class="card">
+          <h3>Nordic Coffee</h3>
+          <p>Айдентика кофейни: логотип, упаковка зерна, мерч и меню.</p>
+        </article>
+        <article class="card">
+          <h3>EduNova App</h3>
+          <p>Концепт мобильного приложения для обучения подростков с геймификацией.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="reveal-on-scroll">
+      <h2>Опыт и развитие</h2>
+      <div class="timeline">
+        <div class="timeline-item reveal-on-scroll">
+          <h3>2024 — Настоящее</h3>
+          <p>Фриланс-проекты для локальных брендов Душанбе: социальные сети, упаковка, презентации.</p>
+        </div>
+        <div class="timeline-item reveal-on-scroll">
+          <h3>2022 — 2023</h3>
+          <p>Самостоятельные исследования UX/UI, прохождение интенсивов по Figma и прототипированию.</p>
+        </div>
+        <div class="timeline-item reveal-on-scroll">
+          <h3>2019 — 2021</h3>
+          <p>Знакомство с Photoshop и CorelDRAW, первые образовательные проекты и школьные конкурсы.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal-on-scroll">
+      <h2>Ценности и цели</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Коммуникация</h3>
+          <p>Всегда ориентируюсь на диалог, чтобы точнее раскрывать идеи заказчика.</p>
+        </article>
+        <article class="card">
+          <h3>Современная эстетика</h3>
+          <p>Следую трендам и адаптирую их под локальный контекст Душанбе.</p>
+        </article>
+        <article class="card">
+          <h3>Рост и обучение</h3>
+          <p>Осваиваю новые инструменты моушена и 3D, чтобы расширять визуальный язык.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="reveal-on-scroll">
+      <p>Готов к новым коллаборациям. Связаться: vosiyev.design@example.com • @vosiyev_creative</p>
+    </footer>
+  </div>
+
+  <script>
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+    const fillObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const fill = entry.target;
+          fill.style.setProperty('--fill', `${fill.dataset.progress}%`);
+          requestAnimationFrame(() => fill.classList.add('is-filled'));
+          fillObserver.unobserve(fill);
+        }
+      });
+    }, { threshold: 0.6 });
+
+    document.querySelectorAll('.fill[data-progress]').forEach(el => fillObserver.observe(el));
+
+    const hero = document.querySelector('.hero');
+    const heroImg = hero?.querySelector('img');
+
+    if (hero && heroImg) {
+      hero.addEventListener('mousemove', (event) => {
+        const rect = hero.getBoundingClientRect();
+        const x = (event.clientX - rect.left - rect.width / 2) / rect.width;
+        const y = (event.clientY - rect.top - rect.height / 2) / rect.height;
+        heroImg.style.transform = `perspective(900px) rotateY(${x * 8}deg) rotateX(${y * -6}deg) translate3d(${x * 20}px, ${y * 20}px, 20px)`;
+        heroImg.style.filter = 'brightness(1.05) saturate(1.05)';
+      });
+
+      hero.addEventListener('mouseleave', () => {
+        heroImg.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg) translate3d(0, 0, 0)';
+        heroImg.style.filter = 'brightness(1) saturate(1)';
+      });
+    }
+
+    const scrollCursor = document.createElement('div');
+    scrollCursor.style.position = 'fixed';
+    scrollCursor.style.width = scrollCursor.style.height = '14px';
+    scrollCursor.style.borderRadius = '50%';
+    scrollCursor.style.background = 'radial-gradient(circle, rgba(255,140,66,0.8) 0%, transparent 70%)';
+    scrollCursor.style.pointerEvents = 'none';
+    scrollCursor.style.mixBlendMode = 'screen';
+    scrollCursor.style.zIndex = '10';
+    scrollCursor.style.opacity = '0';
+    document.body.appendChild(scrollCursor);
+
+    let cursorTimeout;
+    window.addEventListener('mousemove', (e) => {
+      scrollCursor.style.opacity = '1';
+      scrollCursor.style.transform = `translate(${e.clientX - 7}px, ${e.clientY - 7}px) scale(1.1)`;
+      clearTimeout(cursorTimeout);
+      cursorTimeout = setTimeout(() => scrollCursor.style.opacity = '0', 500);
+    });
+  </script>
+</body>
+</html>
+
